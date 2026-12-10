@@ -45,13 +45,13 @@ func (n *daemonNativeTools) sessionStop(
 	if input.Wait == nil {
 		return toolspkg.ToolResult{}, nativeCommandInvalidInputError(req.ToolID, "set wait to true or false")
 	}
-	if info.State == session.StateStopped {
+	if session.IsTerminalState(info.State) {
 		if err := n.finishSessionProcessPolicy(ctx, input.Processes, info); err != nil {
 			return toolspkg.ToolResult{}, err
 		}
 		return structuredResult(contract.SessionStopPayload{
 			SessionID: target, Status: "already-stopped", State: info.State,
-			Verified: true, Escalated: info.StopEscalated,
+			Verified: info.State == session.StateStopped, Escalated: info.StopEscalated,
 		}, "already-stopped")
 	}
 	manager, ok := n.deps.Sessions.(nativeSessionStopper)
