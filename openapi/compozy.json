@@ -3892,7 +3892,8 @@
               "starting",
               "active",
               "stopping",
-              "stopped"
+              "stopped",
+              "orphaned"
             ],
             "type": "string"
           },
@@ -43524,7 +43525,8 @@
               "starting",
               "active",
               "stopping",
-              "stopped"
+              "stopped",
+              "orphaned"
             ],
             "type": "string"
           },
@@ -45471,7 +45473,8 @@
               "starting",
               "active",
               "stopping",
-              "stopped"
+              "stopped",
+              "orphaned"
             ],
             "type": "string"
           },
@@ -47610,7 +47613,8 @@
               "starting",
               "active",
               "stopping",
-              "stopped"
+              "stopped",
+              "orphaned"
             ],
             "type": "string"
           },
@@ -47769,7 +47773,8 @@
               "starting",
               "active",
               "stopping",
-              "stopped"
+              "stopped",
+              "orphaned"
             ],
             "type": "string"
           },
@@ -105906,7 +105911,8 @@
                 "starting",
                 "active",
                 "stopping",
-                "stopped"
+                "stopped",
+                "orphaned"
               ],
               "type": "string"
             }
@@ -107089,7 +107095,8 @@
                 "starting",
                 "active",
                 "stopping",
-                "stopped"
+                "stopped",
+                "orphaned"
               ],
               "type": "string"
             }
@@ -136694,7 +136701,8 @@
                 "starting",
                 "active",
                 "stopping",
-                "stopped"
+                "stopped",
+                "orphaned"
               ],
               "type": "string"
             }

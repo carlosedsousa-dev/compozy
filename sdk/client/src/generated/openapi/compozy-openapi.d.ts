@@ -12272,7 +12272,7 @@ export interface components {
       lineage?: components["schemas"]["SessionLineagePayload"] | null;
       name?: string;
       /** @enum {string} */
-      state: "starting" | "active" | "stopping" | "stopped";
+      state: "starting" | "active" | "stopping" | "stopped" | "orphaned";
       /** @enum {string} */
       type?: "user" | "system" | "coordinator" | "spawned";
       /** Format: date-time */
@@ -23160,7 +23160,7 @@ export interface components {
       /** Format: date-time */
       last_presence_at?: string | null;
       /** @enum {string} */
-      lifecycle_state?: "starting" | "active" | "stopping" | "stopped";
+      lifecycle_state?: "starting" | "active" | "stopping" | "stopped" | "orphaned";
       session_id: string;
       /** @enum {string} */
       state: "idle" | "prompting" | "stopped" | "detached";
@@ -23612,7 +23612,7 @@ export interface components {
       scope: string;
       session_labels?: components["schemas"]["SessionLabel"][];
       /** @enum {string} */
-      state: "starting" | "active" | "stopping" | "stopped";
+      state: "starting" | "active" | "stopping" | "stopped" | "orphaned";
       stop_cause?: string;
       stop_detail?: string;
       /** @enum {string} */
@@ -24170,7 +24170,7 @@ export interface components {
         | "session_health_dead"
         | "session_health_unknown";
       /** @enum {string} */
-      lifecycle_state?: "starting" | "active" | "stopping" | "stopped";
+      lifecycle_state?: "starting" | "active" | "stopping" | "stopped" | "orphaned";
       lineage?: components["schemas"]["SessionLineagePayload"] | null;
       pending_interactions: components["schemas"]["PendingInteractionPayload"][];
       queue?: components["schemas"]["SessionQueueSummaryPayload"] | null;
@@ -24207,7 +24207,7 @@ export interface components {
       phase?: string;
       session_id: string;
       /** @enum {string} */
-      state: "starting" | "active" | "stopping" | "stopped";
+      state: "starting" | "active" | "stopping" | "stopped" | "orphaned";
       status: string;
       stop_cause?: string;
       stopped_after?: string;
@@ -58734,7 +58734,7 @@ export interface operations {
         /** @description Exclude every automation job or trigger run session the operator has not prompted, whatever its state; search, type, parent, root, archive=only and later=only reads ignore it */
         exclude_automation?: boolean;
         /** @description Filter by exact session state */
-        state?: "starting" | "active" | "stopping" | "stopped";
+        state?: "starting" | "active" | "stopping" | "stopped" | "orphaned";
         /** @description Filter by exact session type */
         type?: "user" | "system" | "coordinator" | "spawned";
         /** @description Filter by exact agent definition name; cannot be combined with agents */
@@ -59276,7 +59276,7 @@ export interface operations {
         /** @description Only count sessions eligible for explicit attach */
         resumable?: boolean;
         /** @description Filter by exact session state */
-        state?: "starting" | "active" | "stopping" | "stopped";
+        state?: "starting" | "active" | "stopping" | "stopped" | "orphaned";
         /** @description Filter by exact session type */
         type?: "user" | "system" | "coordinator" | "spawned";
         /** @description Archived session visibility */
@@ -79082,7 +79082,7 @@ export interface operations {
         /** @description Exclude every automation job or trigger run session the operator has not prompted, whatever its state; search, type, parent, root, archive=only and later=only reads ignore it */
         exclude_automation?: boolean;
         /** @description Filter by exact session state */
-        state?: "starting" | "active" | "stopping" | "stopped";
+        state?: "starting" | "active" | "stopping" | "stopped" | "orphaned";
         /** @description Filter by exact session type */
         type?: "user" | "system" | "coordinator" | "spawned";
         /** @description Filter by exact agent definition name; cannot be combined with agents */
