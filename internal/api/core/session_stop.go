@@ -28,7 +28,14 @@ func (h *BaseHandlers) stopSessionWithResult(
 	if len(policies) > 0 {
 		policy = policies[0]
 	}
-	if session.IsTerminalState(info.State) {
+	// A stopped session whose settlement is still pending keeps the retry open: the
+	// recovered stop saved the state before its cleanup finished. An orphaned row has
+	// no process and no runtime, so its own terminal state is the whole answer.
+	pending := false
+	if settlements, ok := h.Sessions.(interface{ HasPendingStopSettlement(string) bool }); ok {
+		pending = settlements.HasPendingStopSettlement(info.ID)
+	}
+	if session.IsTerminalState(info.State) && !pending {
 		if !h.finishProcessPolicy(c, info, policy) {
 			return
 		}
